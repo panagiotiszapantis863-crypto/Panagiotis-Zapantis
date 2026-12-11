@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotes — Διάσημα Λόγια</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob blob--one" aria-hidden="true"></div>
+  <div class="blob blob--two" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <nav class="lang" aria-label="Language / Γλώσσα">
+      <button class="lang__btn is-active" type="button" data-lang="el" aria-pressed="true">ΕΛ</button>
+      <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+    </nav>
+    <p class="date" id="date"></p>
+  </header>
+
+  <main class="stage">
+    <figure class="quote-card">
+      <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+      <blockquote class="quote" id="quote" data-i18n="loading">Φόρτωση...</blockquote>
+      <figcaption class="author" id="author"></figcaption>
+    </figure>
+
+    <button class="diamond" id="new-quote" type="button" aria-label="Νέο quote" data-i18n-aria="newQuote">
+      <span class="diamond__icon" aria-hidden="true">&#8635;</span>
+    </button>
+    <p class="hint" data-i18n="hint">Πάτησε για νέο quote</p>
+    <p class="credit">Panagiotis Zapantis</p>
+
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+
+  <aside class="player" id="player" aria-label="Music player">
+    <button
+      class="player__toggle"
+      id="music-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Ενεργοποίηση μουσικής"
+    >
+      <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5.6v12.8L18.5 12z" fill="currentColor"/>
+      </svg>
+      <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/>
+        <rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <div class="player__info">
+      <p class="player__title" data-i18n="musicTitle">Χαλαρωτική μουσική</p>
+      <p class="player__status" id="music-status" data-i18n="musicOff">Ανενεργή</p>
+    </div>
+
+    <div class="player__bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </aside>
+
+  <script src="i18n.js"></script>
+  <script src="particles.js"></script>
+  <script src="script.js"></script>
+  <script src="music.js"></script>
+</body>
+</html>
